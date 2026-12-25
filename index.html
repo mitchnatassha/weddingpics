@@ -51,6 +51,8 @@
   }
   .button.view:hover { background: #faf5e926; }
   .gallery { max-width: 64rem; margin: 0 auto; padding: 2.5rem .75rem 0; }
+  .delay { margin-top: .6rem; font-size: 1rem; text-wrap: balance; }
+  .delay a { color: inherit; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30%, 13rem), 1fr)); gap: .375rem; margin-top: 1.25rem; }
   .grid button { padding: 0; border: 0; background: #e6e3d3; aspect-ratio: 1; cursor: pointer; }
   .grid button:focus-visible { outline: 3px solid #1f3d2b; outline-offset: 2px; }
@@ -85,6 +87,7 @@
 
   <section class="gallery" id="gallery" hidden>
     <h2>Photos so far</h2>
+    <p class="delay">New photos take at least 5 minutes to appear here. <a href="https://www.dropbox.com/scl/fo/5ov9te4e9og92sfc6eez9/AAZtNriWM7P3TtRcP5JTUQY?rlkey=nk3b1lj7fhkkwhog18hf0o1f8&amp;st=ik1yuc8f&amp;dl=0">See them right away in Dropbox</a>.</p>
     <div class="grid" id="grid"></div>
     <button class="more" id="more" hidden>Show more</button>
   </section>
