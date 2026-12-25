@@ -68,8 +68,26 @@
     cursor: pointer;
   }
   dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #14281c; }
-  dialog button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-  dialog img { width: 100%; height: 100%; object-fit: contain; }
+  dialog { overflow: hidden; color: #faf5e9; touch-action: pan-y pinch-zoom; }
+  dialog img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  dialog button {
+    position: absolute;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #14281cb3;
+    color: inherit;
+    cursor: pointer;
+  }
+  dialog button:focus-visible { outline: 2px solid #faf5e9; }
+  dialog svg { display: block; width: 1.5rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #close { top: .75rem; right: .75rem; }
+  #previous, #next { top: calc(50% - 1.5rem); }
+  #previous { left: .75rem; }
+  #next { right: .75rem; }
+  #count { position: absolute; bottom: 1rem; left: 50%; translate: -50%; padding: .2rem .8rem; border-radius: 999px; background: #14281cb3; font-size: 1rem; }
   .share { padding: 2.5rem 1.5rem 2rem; }
   h2 { font-size: 1.375rem; font-weight: 400; text-wrap: balance; }
   .qr { display: block; width: 100%; height: auto; max-width: 390px; margin: .75rem auto 0; }
@@ -98,33 +116,68 @@
   </section>
 </main>
 
-<dialog id="viewer" aria-label="Photo"><button aria-label="Close photo"><img alt=""></button></dialog>
+<dialog id="viewer" aria-label="Photo viewer">
+  <img id="large" alt="" draggable="false">
+  <button id="previous" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="next" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p id="count" aria-live="polite"></p>
+</dialog>
 
 <script>
   // Shows the photos listed in gallery.json. With no list, the section stays hidden.
   const grid = document.getElementById("grid"), more = document.getElementById("more");
-  const viewer = document.getElementById("viewer");
-  let photos = [], shown = 0;
+  const viewer = document.getElementById("viewer"), large = document.getElementById("large");
+  const previous = document.getElementById("previous"), next = document.getElementById("next");
+  let photos = [], shown = 0, current = 0, touch = null;
+
+  function openPhoto(index) {
+    if (index < 0 || index >= photos.length) return;
+    current = index;
+    large.src = "photos/" + photos[index];
+    large.alt = "Photo " + (index + 1);
+    document.getElementById("count").textContent = (index + 1) + " / " + photos.length;
+    previous.hidden = index === 0;
+    next.hidden = index === photos.length - 1;
+    if (!viewer.open) viewer.showModal();
+    for (const near of [index + 1, index - 1])   // load the neighbours early
+      if (photos[near]) new Image().src = "photos/" + photos[near];
+  }
 
   function showMore() {
     for (const name of photos.slice(shown, shown + 30)) {
-      const button = document.createElement("button"), image = new Image();
-      button.setAttribute("aria-label", "Open photo " + ++shown);
+      const button = document.createElement("button"), image = new Image(), index = shown++;
+      button.setAttribute("aria-label", "Open photo " + (index + 1));
       image.loading = "lazy";
       image.alt = "";
       image.src = "photos/" + name;
       button.append(image);
-      button.onclick = () => {
-        viewer.querySelector("img").src = image.src;
-        viewer.showModal();
-      };
+      button.onclick = () => openPhoto(index);
       grid.append(button);
     }
     more.hidden = shown >= photos.length;
   }
 
   more.onclick = showMore;
-  viewer.onclick = () => viewer.close();
+  previous.onclick = () => openPhoto(current - 1);
+  next.onclick = () => openPhoto(current + 1);
+  document.getElementById("close").onclick = () => viewer.close();
+  document.onkeydown = event => {
+    if (!viewer.open) return;
+    if (event.key === "ArrowLeft") openPhoto(current - 1);
+    if (event.key === "ArrowRight") openPhoto(current + 1);
+  };
+  viewer.ontouchstart = event => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  };
+  viewer.ontouchend = event => {
+    if (!touch || event.touches.length) return;
+    const x = event.changedTouches[0].clientX - touch.clientX;
+    const y = event.changedTouches[0].clientY - touch.clientY;
+    touch = null;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) && !(window.visualViewport?.scale > 1.05))
+      openPhoto(current + (x < 0 ? 1 : -1));
+  };
   fetch("gallery.json?" + Date.now())
     .then(reply => reply.ok ? reply.json() : [])
     .then(names => {
