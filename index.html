@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14281c">
+<title>Natassha &amp; Mitchell: share your photos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: #faf5e9;
+    color: #1f3d2b;
+    font: 1.125rem/1.5 Georgia, "Times New Roman", serif;
+    text-align: center;
+  }
+  .hero {
+    min-height: 100vh;
+    min-height: 94svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 45vh 1.5rem 2.25rem;
+    color: #faf5e9;
+    background:
+      linear-gradient(to bottom, #14281c00 35%, #14281cd9 68%, #14281cf2),
+      #14281c url("photo.jpg") 70% 40% / cover no-repeat;
+  }
+  h1 { font-size: clamp(2rem, 9vw, 3rem); font-weight: 400; line-height: 1.15; }
+  .intro { margin-top: .6rem; text-wrap: balance; }
+  .button {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    max-width: 24rem;
+    padding: 1.05rem 1.5rem;
+    border-radius: 999px;
+    background: #faf5e9;
+    color: #1f3d2b;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .button:hover { background: #fff; }
+  .button:focus-visible { outline: 3px solid #faf5e9; outline-offset: 4px; }
+  .note { margin-top: .9rem; font-size: 1rem; }
+  .share { padding: 2.5rem 1.5rem 2rem; }
+  h2 { font-size: 1.375rem; font-weight: 400; text-wrap: balance; }
+  .qr { display: block; width: 100%; max-width: 390px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<main>
+  <!-- The background is photo.jpg. To change it, replace that file, keeping the same name. -->
+  <section class="hero">
+    <h1>Natassha &amp; Mitchell</h1>
+    <p class="intro">Thank you for celebrating with us. Please share your photos of the night.</p>
+    <a class="button" href="https://www.dropbox.com/request/tbv6j1ra7jxmnmd4cuen">Upload your photos</a>
+  </section>
+
+  <section class="share">
+    <h2>With someone who hasn’t shared theirs?</h2>
+    <p class="note">Let them scan this with their phone camera.</p>
+    <img class="qr" src="qr.png" width="1170" height="1170" style="height:auto" alt="QR code that opens the photo upload page">
+  </section>
+</main>
+</body>
+</html>
