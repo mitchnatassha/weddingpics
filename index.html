@@ -43,10 +43,16 @@
   }
   .button:hover { background: #fff; }
   .button:focus-visible { outline: 3px solid #faf5e9; outline-offset: 4px; }
-  .note { margin-top: .9rem; font-size: 1rem; }
+  .button.view {
+    margin-top: .85rem;
+    background: none;
+    color: #faf5e9;
+    box-shadow: inset 0 0 0 1.5px #faf5e9;
+  }
+  .button.view:hover { background: #faf5e926; }
   .share { padding: 2.5rem 1.5rem 2rem; }
   h2 { font-size: 1.375rem; font-weight: 400; text-wrap: balance; }
-  .qr { display: block; width: 100%; max-width: 390px; margin: 0 auto; }
+  .qr { display: block; width: 100%; height: auto; max-width: 390px; margin: .75rem auto 0; }
 </style>
 </head>
 <body>
@@ -56,12 +62,12 @@
     <h1>Natassha &amp; Mitchell</h1>
     <p class="intro">Thank you for celebrating with us. Please share your photos of the night.</p>
     <a class="button" href="https://www.dropbox.com/request/tbv6j1ra7jxmnmd4cuen">Upload your photos</a>
+    <a class="button view" href="https://www.dropbox.com/scl/fo/5ov9te4e9og92sfc6eez9/AAZtNriWM7P3TtRcP5JTUQY?rlkey=nk3b1lj7fhkkwhog18hf0o1f8&amp;st=ik1yuc8f&amp;dl=0">See the photos</a>
   </section>
 
   <section class="share">
     <h2>With someone who hasn’t shared theirs?</h2>
-    <p class="note">Let them scan this with their phone camera.</p>
-    <img class="qr" src="qr.png" width="1170" height="1170" style="height:auto" alt="QR code that opens the photo upload page">
+    <img class="qr" src="qr.png" width="1170" height="1170" alt="QR code that opens the photo upload page">
   </section>
 </main>
 </body>
